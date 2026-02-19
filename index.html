@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>tcp-proxy browser tests</title>
+<script type="importmap">
+{
+  "imports": {
+    "node:assert": "./lib/node-assert.js",
+    "node:test":   "./lib/node-test.js"
+  }
+}
+</script>
+<style>
+  body { font-family: monospace; margin: 2em; background: #1a1a2e; color: #e0e0e0; }
+  h1 { color: #0ff; }
+  #log { white-space: pre; background: #16213e; padding: 1em; border-radius: 4px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>tcp-proxy browser tests</h1>
+<div id="log"></div>
+<script>
+  globalThis.process = { env: {
+    PROXY_URL: "ws://localhost:3100",
+    ECHO_PORT: "7777",
+    REDIS_PORT: "6379",
+    SMTP_PORT: "3025",
+    POP3_PORT: "3110",
+    MYSQL_PORT: "3306",
+    MYSQL_PASSWORD: "testpass",
+    MYSQL_DATABASE: "testdb",
+    PG_PORT: "5432",
+    PG_PASSWORD: "testpass",
+    PG_DATABASE: "testdb",
+    MONGO_PORT: "27017",
+    MONGO_USER: "mongoadmin",
+    MONGO_PASSWORD: "testpass",
+    SSH_PORT: "2222",
+    SSH_USER: "root",
+    SSH_PASS: "testpass",
+  }};
+
+  // Mirror console.log to #log div
+  const _log = console.log;
+  console.log = (...args) => {
+    _log(...args);
+    const el = document.getElementById("log");
+    if (el) el.textContent += args.join(" ") + "\n";
+  };
+</script>
+<script type="module">
+  import "./test.js";
+  import { run } from "node:test";
+  await run();
+</script>
+</body>
+</html>
