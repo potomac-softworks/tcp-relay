@@ -1,15 +1,15 @@
 {
-  "name": "web-tcp",
+  "name": "ws-tcp",
   "version": "1.0.0",
   "description": "TCP from the browser. WebSocket relay and protocol clients.",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/potomac-softworks/web-tcp.git"
+    "url": "git+https://github.com/potomac-softworks/ws-tcp.git"
   },
   "bin": {
-    "web-tcp": "server.js"
+    "ws-tcp": "server.js"
   },
   "files": [
     "server.js",

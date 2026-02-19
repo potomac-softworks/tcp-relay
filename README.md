@@ -1,4 +1,4 @@
-# web-tcp
+# ws-tcp
 
 Browsers can't open TCP sockets.
 
