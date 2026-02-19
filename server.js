@@ -57,4 +57,4 @@ wss.on("connection", (ws, { host, port }) => {
   ws.on("error", () => tcp.destroy());
 });
 
-server.listen(listenPort, () => console.log(`ws-tcp listening on :${listenPort}${prefix ? " path=" + prefix : ""}`));
+server.listen(listenPort, () => console.log(`tcpipe listening on :${listenPort}${prefix ? " path=" + prefix : ""}`));
