@@ -1,7 +1,43 @@
 {
   "name": "web-tcp",
+  "version": "1.0.0",
   "description": "TCP from the browser. WebSocket relay and protocol clients.",
   "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/potomac-softworks/web-tcp.git"
+  },
+  "bin": {
+    "web-tcp": "./server.js"
+  },
+  "files": [
+    "server.js",
+    "clients/",
+    "lib/proxy-socket.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./server": "./server.js",
+    "./clients/*": "./clients/*",
+    "./proxy-socket": "./lib/proxy-socket.js"
+  },
+  "keywords": [
+    "tcp",
+    "websocket",
+    "proxy",
+    "relay",
+    "browser",
+    "ssh",
+    "redis",
+    "postgres",
+    "mysql",
+    "mongodb",
+    "smtp",
+    "dns",
+    "socket"
+  ],
   "scripts": {
     "start": "node server.js",
     "test": "npm run test:node && npm run test:browser",
