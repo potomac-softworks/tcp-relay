@@ -1,0 +1,17 @@
+{
+  "name": "web-tcp",
+  "description": "TCP from the browser. WebSocket relay and protocol clients.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "npm run test:node && npm run test:browser",
+    "test:node": "node --env-file=.env --test test.js",
+    "test:browser": "node --env-file=.env test-browser.js"
+  },
+  "dependencies": {
+    "ws": "^8.0.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}
