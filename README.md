@@ -46,8 +46,11 @@ All in `clients/`. Shared transport is `lib/proxy-socket.js`.
 ## Test it
 
 ```bash
+cp .env.example .env
 docker compose up -d
 npm test
 ```
 
 Spins up the databases, the mail server, the SSH server. Runs the same suite in Node and headless Chromium.
+
+If you previously started the stack before creating `.env`, recreate it with `docker compose down -v` and `docker compose up -d` so Mongo/MySQL/Postgres pick up the intended credentials.
