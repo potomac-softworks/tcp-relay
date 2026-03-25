@@ -11,22 +11,22 @@ import { MongoClient } from "./clients/mongodb.js";
 import { SSHClient } from "./clients/ssh.js";
 
 const PROXY = process.env.PROXY_URL || "ws://localhost:3100";
-const ECHO_PORT = Number(process.env.ECHO_PORT || 7777);
+const ECHO_PORT = Number(process.env.ECHO_PORT || 7);
 const REDIS_PORT = Number(process.env.REDIS_PORT || 6379);
 const SMTP_PORT = Number(process.env.SMTP_PORT || 3025);
 const POP3_PORT = Number(process.env.POP3_PORT || 3110);
 const MYSQL_PORT = Number(process.env.MYSQL_PORT || 3306);
-const MYSQL_PASSWORD = process.env.MYSQL_PASSWORD || "testpass";
+const MYSQL_PASSWORD = process.env.MYSQL_PASSWORD || "admin";
 const MYSQL_DATABASE = process.env.MYSQL_DATABASE || "testdb";
 const PG_PORT = Number(process.env.PG_PORT || 5432);
-const PG_PASSWORD = process.env.PG_PASSWORD || "testpass";
+const PG_PASSWORD = process.env.PG_PASSWORD || "admin";
 const PG_DATABASE = process.env.PG_DATABASE || "testdb";
 const MONGO_PORT = Number(process.env.MONGO_PORT || 27017);
-const MONGO_USER = process.env.MONGO_USER || "mongoadmin";
-const MONGO_PASSWORD = process.env.MONGO_PASSWORD || "testpass";
+const MONGO_USER = process.env.MONGO_USER || "admin";
+const MONGO_PASSWORD = process.env.MONGO_PASSWORD || "admin";
 const SSH_PORT = Number(process.env.SSH_PORT || 2222);
-const SSH_USER = process.env.SSH_USER || "root";
-const SSH_PASS = process.env.SSH_PASS || "testpass";
+const SSH_USER = process.env.SSH_USER || "admin";
+const SSH_PASS = process.env.SSH_PASS || "admin";
 
 // ---------- echo ----------
 test("echo over proxy", async (t) => {

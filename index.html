@@ -21,25 +21,32 @@
 <h1>tcp-proxy browser tests</h1>
 <div id="log"></div>
 <script>
-  globalThis.process = { env: {
+  const defaults = {
     PROXY_URL: "ws://localhost:3100",
-    ECHO_PORT: "7777",
+    ECHO_PORT: "7",
     REDIS_PORT: "6379",
     SMTP_PORT: "3025",
     POP3_PORT: "3110",
     MYSQL_PORT: "3306",
-    MYSQL_PASSWORD: "testpass",
+    MYSQL_PASSWORD: "admin",
     MYSQL_DATABASE: "testdb",
     PG_PORT: "5432",
-    PG_PASSWORD: "testpass",
+    PG_PASSWORD: "admin",
     PG_DATABASE: "testdb",
     MONGO_PORT: "27017",
-    MONGO_USER: "mongoadmin",
-    MONGO_PASSWORD: "testpass",
+    MONGO_USER: "admin",
+    MONGO_PASSWORD: "admin",
     SSH_PORT: "2222",
-    SSH_USER: "root",
-    SSH_PASS: "testpass",
-  }};
+    SSH_USER: "admin",
+    SSH_PASS: "admin",
+  };
+  globalThis.process = {
+    ...(globalThis.process || {}),
+    env: {
+      ...defaults,
+      ...(globalThis.process?.env || {}),
+    },
+  };
 
   // Mirror console.log to #log div
   const _log = console.log;

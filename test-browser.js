@@ -47,22 +47,22 @@ await page.addInitScript((env) => {
   globalThis.process = { env };
 }, {
   PROXY_URL: process.env.PROXY_URL || "ws://localhost:3100",
-  ECHO_PORT: process.env.ECHO_PORT || "7777",
+  ECHO_PORT: process.env.ECHO_PORT || "7",
   REDIS_PORT: process.env.REDIS_PORT || "6379",
   SMTP_PORT: process.env.SMTP_PORT || "3025",
   POP3_PORT: process.env.POP3_PORT || "3110",
   MYSQL_PORT: process.env.MYSQL_PORT || "3306",
-  MYSQL_PASSWORD: process.env.MYSQL_PASSWORD || "testpass",
+  MYSQL_PASSWORD: process.env.MYSQL_PASSWORD || "admin",
   MYSQL_DATABASE: process.env.MYSQL_DATABASE || "testdb",
   PG_PORT: process.env.PG_PORT || "5432",
-  PG_PASSWORD: process.env.PG_PASSWORD || "testpass",
+  PG_PASSWORD: process.env.PG_PASSWORD || "admin",
   PG_DATABASE: process.env.PG_DATABASE || "testdb",
   MONGO_PORT: process.env.MONGO_PORT || "27017",
-  MONGO_USER: process.env.MONGO_USER || "mongoadmin",
-  MONGO_PASSWORD: process.env.MONGO_PASSWORD || "testpass",
+  MONGO_USER: process.env.MONGO_USER || "admin",
+  MONGO_PASSWORD: process.env.MONGO_PASSWORD || "admin",
   SSH_PORT: process.env.SSH_PORT || "2222",
-  SSH_USER: process.env.SSH_USER || "root",
-  SSH_PASS: process.env.SSH_PASS || "testpass",
+  SSH_USER: process.env.SSH_USER || "admin",
+  SSH_PASS: process.env.SSH_PASS || "admin",
 });
 
 await page.goto(url);
