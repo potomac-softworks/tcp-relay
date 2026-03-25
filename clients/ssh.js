@@ -771,8 +771,8 @@ export class SSHClient {
 
       // Decrypt first block to peek at length
       const firstBlockEnc = this._buf.subarray(0, BLOCK_SIZE).slice();
-      // We need to decrypt without advancing counter yet, so save counter state
-      const firstBlock = await aesCtr(this._recvCipherKey, this._recvCounter, firstBlockEnc);
+      const peekCounter = this._recvCounter.slice();
+      const firstBlock = await aesCtr(this._recvCipherKey, peekCounter, firstBlockEnc);
       const packetLen = readUint32(firstBlock, 0);
 
       const totalEncLen = 4 + packetLen;
@@ -1019,7 +1019,6 @@ export class SSHClient {
       for (const w of ch.dataWaiters.splice(0)) w(null);
       for (const w of ch.extWaiters.splice(0)) w(null);
       for (const w of ch.closeWaiters.splice(0)) w();
-      delete this._channels[ch.localId];
     } else if (type === MSG.CHANNEL_REQUEST) {
       const reqTypeR = readSSHString(payload, 5);
       if (!reqTypeR) return;
@@ -1073,6 +1072,7 @@ export class SSHClient {
         await new Promise((r) => ch.closeWaiters.push(r));
       }
     }
+    delete this._channels[ch.localId];
   }
 
   // ---- Background packet reader ----
@@ -1089,7 +1089,7 @@ export class SSHClient {
           const type = payload[0];
 
           // Handle transport messages
-          if (type === MSG.IGNORE || type === MSG.DEBUG || type === MSG.UNIMPLEMENTED) continue;
+          if (type === MSG.IGNORE || type === MSG.DEBUG || type === MSG.EXT_INFO || type === MSG.UNIMPLEMENTED) continue;
           if (type === MSG.DISCONNECT) {
             const reason = readUint32(payload, 1);
             const descR = readSSHStringText(payload, 5);
