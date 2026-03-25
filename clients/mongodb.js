@@ -335,21 +335,26 @@ export class MongoClient {
   }
 
   async connect(port = 27017, host = "localhost", username, password, authDb = "admin") {
-    await new Promise((resolve, reject) => {
-      this._sock = new ProxySocket(this._proxyUrl);
-      this._sock.on("data", (c) => { this._append(c); this._drain(); });
-      this._sock.on("error", reject);
-      this._sock.connect(port, host, () => resolve());
-    });
+    try {
+      await new Promise((resolve, reject) => {
+        this._sock = new ProxySocket(this._proxyUrl);
+        this._sock.on("data", (c) => { this._append(c); this._drain(); });
+        this._sock.on("error", reject);
+        this._sock.connect(port, host, () => resolve());
+      });
 
-    // send hello command
-    const reply = await this.command("admin", { hello: 1 });
-    if (!reply.ok && reply.ok !== 1) {
-      throw new Error("MongoDB hello failed: " + JSON.stringify(reply));
-    }
+      // send hello command
+      const reply = await this.command("admin", { hello: 1 });
+      if (!reply.ok && reply.ok !== 1) {
+        throw new Error("MongoDB hello failed: " + JSON.stringify(reply));
+      }
 
-    if (username && password) {
-      await this._authenticate(authDb, username, password);
+      if (username && password) {
+        await this._authenticate(authDb, username, password);
+      }
+    } catch (err) {
+      this.close();
+      throw err;
     }
 
     return this;
