@@ -9,29 +9,41 @@ import { PostgresClient } from "./clients/postgres.js";
 import { DnsClient } from "./clients/dns.js";
 import { MongoClient } from "./clients/mongodb.js";
 import { SSHClient } from "./clients/ssh.js";
+import { getTestEnv } from "./lib/test-env.js";
 
-const PROXY = process.env.PROXY_URL || "ws://localhost:3100";
-const ECHO_PORT = Number(process.env.ECHO_PORT || 7);
-const REDIS_PORT = Number(process.env.REDIS_PORT || 6379);
-const SMTP_PORT = Number(process.env.SMTP_PORT || 3025);
-const POP3_PORT = Number(process.env.POP3_PORT || 3110);
-const MYSQL_PORT = Number(process.env.MYSQL_PORT || 3306);
-const MYSQL_PASSWORD = process.env.MYSQL_PASSWORD || "admin";
-const MYSQL_DATABASE = process.env.MYSQL_DATABASE || "testdb";
-const PG_PORT = Number(process.env.PG_PORT || 5432);
-const PG_PASSWORD = process.env.PG_PASSWORD || "admin";
-const PG_DATABASE = process.env.PG_DATABASE || "testdb";
-const MONGO_PORT = Number(process.env.MONGO_PORT || 27017);
-const MONGO_USER = process.env.MONGO_USER || "admin";
-const MONGO_PASSWORD = process.env.MONGO_PASSWORD || "admin";
-const SSH_PORT = Number(process.env.SSH_PORT || 2222);
-const SSH_USER = process.env.SSH_USER || "admin";
-const SSH_PASS = process.env.SSH_PASS || "admin";
+const env = getTestEnv();
+const PROXY = process.env.PROXY_URL || `ws://localhost:${env.PROXY_PORT}`;
+const ECHO_PORT = Number(env.ECHO_PORT);
+const ECHO_HOST = env.ECHO_HOST;
+const REDIS_PORT = Number(env.REDIS_PORT);
+const REDIS_HOST = env.REDIS_HOST;
+const SMTP_PORT = Number(env.SMTP_PORT);
+const SMTP_HOST = env.SMTP_HOST;
+const POP3_PORT = Number(env.POP3_PORT);
+const POP3_HOST = env.POP3_HOST;
+const MYSQL_PORT = Number(env.MYSQL_PORT);
+const MYSQL_HOST = env.MYSQL_HOST;
+const MYSQL_PASSWORD = env.MYSQL_PASSWORD;
+const MYSQL_DATABASE = env.MYSQL_DATABASE;
+const PG_PORT = Number(env.PG_PORT);
+const PG_HOST = env.PG_HOST;
+const PG_PASSWORD = env.PG_PASSWORD;
+const PG_DATABASE = env.PG_DATABASE;
+const MONGO_PORT = Number(env.MONGO_PORT);
+const MONGO_HOST = env.MONGO_HOST;
+const MONGO_USER = env.MONGO_USER;
+const MONGO_PASSWORD = env.MONGO_PASSWORD;
+const SSH_PORT = Number(env.SSH_PORT);
+const SSH_HOST = env.SSH_HOST;
+const SSH_USER = env.SSH_USER;
+const SSH_PASS = env.SSH_PASS;
+const DNS_PORT = Number(env.DNS_PORT);
+const DNS_HOST = env.DNS_HOST;
 
 // ---------- echo ----------
 test("echo over proxy", async (t) => {
   const tc = new TelnetClient(PROXY);
-  await tc.connect(ECHO_PORT, "localhost");
+  await tc.connect(ECHO_PORT, ECHO_HOST);
 
   await t.test("text round-trip", async () => {
     tc.send("hello proxy\n");
@@ -58,7 +70,7 @@ test("echo over proxy", async (t) => {
 // ---------- redis ----------
 test("redis over proxy", async (t) => {
   const rc = new RedisClient(PROXY);
-  await rc.connect(REDIS_PORT, "localhost");
+  await rc.connect(REDIS_PORT, REDIS_HOST);
 
   await t.test("PING", async () => {
     const pong = await rc.ping();
@@ -95,7 +107,7 @@ test("mail over proxy (SMTP send + POP3 retrieve)", async (t) => {
 
   await t.test("SMTP send", async () => {
     const smtp = new SmtpClient(PROXY);
-    const greeting = await smtp.connect(SMTP_PORT, "localhost");
+    const greeting = await smtp.connect(SMTP_PORT, SMTP_HOST);
     assert.strictEqual(greeting.code, 220);
 
     const ehlo = await smtp.ehlo("test");
@@ -118,7 +130,7 @@ test("mail over proxy (SMTP send + POP3 retrieve)", async (t) => {
 
   await t.test("POP3 retrieve", async () => {
     const pop = new Pop3Client(PROXY);
-    const popGreet = await pop.connect(POP3_PORT, "localhost");
+    const popGreet = await pop.connect(POP3_PORT, POP3_HOST);
     assert.ok(popGreet.ok);
 
     const u = await pop.user(testAddr);
@@ -141,7 +153,7 @@ test("mail over proxy (SMTP send + POP3 retrieve)", async (t) => {
 // ---------- mysql ----------
 test("mysql over proxy", async (t) => {
   const my = new MysqlClient(PROXY);
-  await my.connect(MYSQL_PORT, "localhost", "root", MYSQL_PASSWORD, MYSQL_DATABASE);
+  await my.connect(MYSQL_PORT, MYSQL_HOST, "root", MYSQL_PASSWORD, MYSQL_DATABASE);
 
   await t.test("CREATE TABLE", async () => {
     await my.query("CREATE TABLE IF NOT EXISTS proxy_test (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(255))");
@@ -169,7 +181,7 @@ test("mysql over proxy", async (t) => {
 // ---------- postgres ----------
 test("postgres over proxy", async (t) => {
   const pg = new PostgresClient(PROXY);
-  await pg.connect(PG_PORT, "localhost", "postgres", PG_PASSWORD, PG_DATABASE);
+  await pg.connect(PG_PORT, PG_HOST, "postgres", PG_PASSWORD, PG_DATABASE);
 
   await t.test("CREATE TABLE", async () => {
     await pg.query("CREATE TABLE IF NOT EXISTS proxy_test (id SERIAL PRIMARY KEY, name TEXT)");
@@ -197,7 +209,7 @@ test("postgres over proxy", async (t) => {
 // ---------- dns ----------
 test("dns over proxy", async (t) => {
   const dns = new DnsClient(PROXY);
-  await dns.connect(53, "8.8.8.8");
+  await dns.connect(DNS_PORT, DNS_HOST);
 
   await t.test("A record for example.com", async () => {
     const a = await dns.resolve("example.com", "A");
@@ -226,7 +238,7 @@ test("dns over proxy", async (t) => {
 // ---------- mongodb ----------
 test("mongodb over proxy", async (t) => {
   const mc = new MongoClient(PROXY);
-  await mc.connect(MONGO_PORT, "localhost", MONGO_USER, MONGO_PASSWORD);
+  await mc.connect(MONGO_PORT, MONGO_HOST, MONGO_USER, MONGO_PASSWORD);
 
   await t.test("insert documents", async () => {
     const ins = await mc.insert("testdb", "proxy_test", [
@@ -268,7 +280,7 @@ test("mongodb over proxy", async (t) => {
 // ---------- ssh ----------
 test("ssh over proxy", async (t) => {
   const ssh = new SSHClient(PROXY);
-  await ssh.connect(SSH_PORT, "localhost", {
+  await ssh.connect(SSH_PORT, SSH_HOST, {
     username: SSH_USER,
     password: SSH_PASS,
   });

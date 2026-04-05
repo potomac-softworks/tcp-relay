@@ -20,30 +20,12 @@
 <body>
 <h1>tcp-proxy browser tests</h1>
 <div id="log"></div>
-<script>
-  const defaults = {
-    PROXY_URL: "ws://localhost:3100",
-    ECHO_PORT: "7",
-    REDIS_PORT: "6379",
-    SMTP_PORT: "3025",
-    POP3_PORT: "3110",
-    MYSQL_PORT: "3306",
-    MYSQL_PASSWORD: "admin",
-    MYSQL_DATABASE: "testdb",
-    PG_PORT: "5432",
-    PG_PASSWORD: "admin",
-    PG_DATABASE: "testdb",
-    MONGO_PORT: "27017",
-    MONGO_USER: "admin",
-    MONGO_PASSWORD: "admin",
-    SSH_PORT: "2222",
-    SSH_USER: "admin",
-    SSH_PASS: "admin",
-  };
+<script type="module">
+  import { TEST_ENV_DEFAULTS } from "./lib/test-env.js";
   globalThis.process = {
     ...(globalThis.process || {}),
     env: {
-      ...defaults,
+      ...TEST_ENV_DEFAULTS,
       ...(globalThis.process?.env || {}),
     },
   };
