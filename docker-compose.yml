@@ -1,29 +1,37 @@
 services:
+  socket:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      PORT: ${PROXY_PORT:-3100}
+    ports:
+      - "${PROXY_PORT:-3100}:${PROXY_PORT:-3100}"
+    depends_on:
+      - sshd
+      - redis
+      - echo
+      - mail
+      - mysql
+      - postgres
+      - mongo
+
   sshd:
     image: linuxserver/openssh-server
     environment:
       USER_NAME: ${SSH_USER:-admin}
       USER_PASSWORD: ${SSH_PASS:-admin}
       PASSWORD_ACCESS: "true"
-    ports:
-      - "${SSH_PORT:-2222}:2222"
 
   redis:
     image: redis:7-alpine
-    ports:
-      - "${REDIS_PORT:-6379}:6379"
 
   echo:
     image: alpine/socat
     command: TCP-LISTEN:7,fork,reuseaddr EXEC:cat
-    ports:
-      - "${ECHO_PORT:-7}:7"
 
   mail:
     image: greenmail/standalone:2.1.2
-    ports:
-      - "${SMTP_PORT:-3025}:3025"
-      - "${POP3_PORT:-3110}:3110"
 
   mysql:
     image: mysql:8.0
@@ -31,8 +39,6 @@ services:
       MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD:-admin}
       MYSQL_DATABASE: ${MYSQL_DATABASE:-testdb}
     command: --default-authentication-plugin=mysql_native_password --local-infile=1
-    ports:
-      - "${MYSQL_PORT:-3306}:3306"
 
   postgres:
     image: postgres:16-alpine
@@ -40,13 +46,9 @@ services:
       POSTGRES_PASSWORD: ${PG_PASSWORD:-admin}
       POSTGRES_DB: ${PG_DATABASE:-testdb}
       POSTGRES_HOST_AUTH_METHOD: password
-    ports:
-      - "${PG_PORT:-5432}:5432"
 
   mongo:
     image: mongo:7
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-admin}
-      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-admin}
-    ports:
-      - "${MONGO_PORT:-27017}:27017"
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-testdb}

@@ -52,5 +52,6 @@ npm test
 ```
 
 Spins up the databases, the mail server, the SSH server. Runs the same suite in Node and headless Chromium.
+The Compose stack also starts the tcpipe relay on `ws://localhost:3100` by default.
 
 If you previously started the stack before creating `.env`, recreate it with `docker compose down -v` and `docker compose up -d` so Mongo/MySQL/Postgres pick up the intended credentials.
