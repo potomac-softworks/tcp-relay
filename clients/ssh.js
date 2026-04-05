@@ -783,6 +783,7 @@ export class SSHClient {
       const raw = this._consume(totalNeeded);
 
       // Decrypt remaining blocks (first block already decrypted)
+      this._recvCounter = peekCounter;
       const remainEnc = raw.subarray(BLOCK_SIZE, encLen);
       const remainDec = remainEnc.length > 0
         ? await aesCtr(this._recvCipherKey, this._recvCounter, remainEnc)
